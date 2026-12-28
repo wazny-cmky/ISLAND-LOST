@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101817">
+  <title>ISLAND: LOST — Survival 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loading"><div class="loader"></div><h1>ISLAND: LOST</h1><p>Budowanie większej wyspy...</p></div>
+
+  <div id="start-screen" class="overlay">
+    <div class="panel">
+      <div class="eyebrow">SURVIVAL EXPERIENCE · CHAPTER 01</div>
+      <h1>ISLAND:<br><span>LOST</span></h1>
+      <p class="intro">Wyspa jest większa, dziksza i pełna nieodkrytych miejsc. Zbieraj zasoby, ścinaj drzewa i uważaj na rzeki.</p>
+      <div class="controls">
+        <span><b>W A S D</b> Poruszanie</span><span><b>MYSZ</b> Rozglądanie</span>
+        <span><b>SHIFT</b> Bieg</span><span><b>E</b> Podnieś / zbierz</span>
+        <span><b>1</b> Siekiera</span><span><b>2</b> Pusta ręka</span>
+        <span><b>LPM</b> Użyj siekiery</span><span><b>F</b> Upuść kłodę</span>
+        <span><b>ESC</b> Pauza</span>
+      </div>
+      <button id="start-btn">ROZPOCZNIJ PRZETRWANIE</button>
+      <small>ETAP 2 · Większa wyspa, kolizje, narzędzia i fauna</small>
+    </div>
+  </div>
+
+  <div id="crosshair"><i></i></div>
+  <div id="hud">
+    <div class="brand">ISLAND <span>LOST</span><small>DAY 01 · EXPLORATION</small></div>
+    <div class="stats">
+      <div class="stat"><label>ZDROWIE</label><div class="bar"><i id="health-bar" class="health"></i></div><b id="health-value">100</b></div>
+      <div class="stat"><label>GŁÓD</label><div class="bar"><i id="hunger-bar" class="hunger"></i></div><b id="hunger-value">100</b></div>
+      <div class="stat"><label>PRAGNIENIE</label><div class="bar"><i id="thirst-bar" class="thirst"></i></div><b id="thirst-value">100</b></div>
+    </div>
+    <div class="inventory">
+      <div class="inv-title">WYPOSAŻENIE <span>— POD RĘKĄ</span></div>
+      <div class="resource"><span id="equipped-label">✋ Pusta ręka</span><b id="log-count">0/1</b></div>
+      <div class="resource"><span>🪨 Kamienie</span><b id="stone-count">0</b></div>
+      <div class="resource"><span>🌿 Rośliny</span><b id="plant-count">0</b></div>
+      <div class="resource"><span>🪵 Zebrane kłody</span><b id="wood-count">0</b></div>
+    </div>
+  </div>
+  <div id="prompt"></div>
+  <div id="toast"></div>
+  <div id="objective"><span>CEL</span><p>Znajdź drzewo, wybierz siekierę klawiszem 1 i zetnij je.</p></div>
+  <div id="tool-hint">1 — SIEKIERA &nbsp; · &nbsp; 2 — PUSTA RĘKA</div>
+  <div id="vignette"></div>
+  <div id="pause" class="overlay hidden"><div class="panel pause-panel"><div class="eyebrow">WSTRZYMANO</div><h2>PAUZA</h2><p>Naciśnij ESC, aby wrócić do gry.</p><button id="resume-btn">WRÓĆ DO GRY</button></div></div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
