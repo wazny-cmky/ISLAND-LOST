@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ISLAND: LOST — Survival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="title-screen" class="screen">
+    <div class="title-shade"></div>
+    <div class="title-content">
+      <div class="eyebrow">A SURVIVAL EXPERIENCE</div>
+      <h1>ISLAND<span>:</span> LOST</h1>
+      <p>Przetrwaj. Zbieraj. Zbuduj coś, co przetrwa noc.</p>
+      <button id="start-btn" class="primary">ROZPOCZNIJ PRZETRWANIE</button>
+      <div class="title-note">WASD — ruch · MYSZ — rozglądanie · E — interakcja</div>
+    </div>
+    <div class="title-version">EARLY ACCESS · BUILD 0.4</div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="brand">ISLAND<span>:</span> LOST <small>DAY <b id="day">1</b></small></div>
+      <div class="objective"><small>CEL PRZETRWANIA</small><strong id="objective">Zbierz surowce i zbuduj schronienie</strong></div>
+    </div>
+    <div class="status-panel">
+      <div class="stat"><span>❤</span><div><label>ZDROWIE</label><div class="bar"><i id="health-bar" class="health"></i></div></div></div>
+      <div class="stat"><span>◉</span><div><label>GŁÓD</label><div class="bar"><i id="hunger-bar" class="hunger"></i></div></div></div>
+      <div class="stat"><span>💧</span><div><label>PRAGNIENIE</label><div class="bar"><i id="thirst-bar" class="thirst"></i></div></div></div>
+      <div class="stat"><span>⚡</span><div><label>ENERGIA</label><div class="bar"><i id="stamina-bar" class="stamina"></i></div></div></div>
+    </div>
+    <div class="crosshair"><i></i><b></b></div>
+    <div id="prompt" class="prompt"></div>
+    <div id="toast" class="toast"></div>
+    <div class="bottom-left">
+      <div class="weight"><span>PLECAK</span><b id="weight">0 / 30</b></div>
+      <div id="inventory-mini" class="inventory-mini"></div>
+    </div>
+    <div class="bottom-right">
+      <div id="hotbar" class="hotbar">
+        <div class="slot active" data-slot="1"><b>1</b><span>🪓</span><small>Siekiera</small></div>
+        <div class="slot" data-slot="2"><b>2</b><span>✋</span><small>Dłoń</small></div>
+        <div class="slot" data-slot="3"><b>3</b><span>🪵</span><small>Drewno</small></div>
+      </div>
+      <div class="controls">SHIFT BIEG · SPACJA SKOK · E PODNIEŚ · C CRAFTING · B BUDOWA · ESC PAUZA</div>
+    </div>
+    <div id="hit-progress" class="hit-progress hidden"><span>ŚCINANIE DRZEWA</span><div><i id="chop-bar"></i></div></div>
+  </div>
+
+  <div id="craft-panel" class="panel hidden">
+    <div class="panel-head"><div><small>WARSZTAT</small><h2>CRAFTING</h2></div><button class="close" data-close="craft-panel">×</button></div>
+    <p class="panel-sub">Wytwarzaj narzędzia i elementy potrzebne do przetrwania.</p>
+    <div id="recipes" class="recipe-list"></div>
+    <div class="panel-foot">C — zamknij · Kliknij recepturę, aby ją stworzyć</div>
+  </div>
+
+  <div id="build-panel" class="panel hidden">
+    <div class="panel-head"><div><small>KONSTRUKCJA</small><h2>TRYB BUDOWANIA</h2></div><button class="close" data-close="build-panel">×</button></div>
+    <p class="panel-sub">Wybierz element. Ustaw go przed sobą i zatwierdź.</p>
+    <div id="build-options" class="recipe-list"></div>
+    <div class="panel-foot">B — zamknij · E — postaw · Q — anuluj</div>
+  </div>
+
+  <div id="pause-panel" class="panel pause hidden">
+    <div class="panel-head"><div><small>PRZETRWANIE</small><h2>PAUZA</h2></div></div>
+    <button id="resume-btn" class="primary">WRÓĆ DO GRY</button>
+    <p class="panel-sub">Postęp jest zapisywany automatycznie w tej przeglądarce.</p>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
