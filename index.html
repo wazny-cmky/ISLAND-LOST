@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISLAND: LOST — Survival 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loading"><div class="loader"></div><h1>ISLAND: LOST</h1><p>Generowanie wyspy...</p></div>
+  <div id="start-screen" class="overlay">
+    <div class="panel">
+      <div class="eyebrow">SURVIVAL EXPERIENCE</div>
+      <h1>ISLAND:<br><span>LOST</span></h1>
+      <p class="intro">Obudziłeś się na nieznanej wyspie. Znajdź zasoby. Przetrwaj.</p>
+      <div class="controls">
+        <span><b>W A S D</b> Poruszanie</span><span><b>MYSZ</b> Rozglądanie</span>
+        <span><b>SHIFT</b> Bieg</span><span><b>E</b> Zbieranie</span>
+        <span><b>ESC</b> Pauza / kursor</span>
+      </div>
+      <button id="start-btn">ROZPOCZNIJ PRZETRWANIE</button>
+      <small>Prototyp — etap 1 · Eksploracja i zbieranie zasobów</small>
+    </div>
+  </div>
+  <div id="crosshair"></div>
+  <div id="hud">
+    <div class="brand">ISLAND <span>LOST</span><small>DAY 01 · 08:14</small></div>
+    <div class="stats">
+      <div class="stat"><label>ZDROWIE</label><div class="bar"><i id="health-bar" class="health"></i></div><b id="health-value">100</b></div>
+      <div class="stat"><label>GŁÓD</label><div class="bar"><i id="hunger-bar" class="hunger"></i></div><b id="hunger-value">100</b></div>
+      <div class="stat"><label>PRAGNIENIE</label><div class="bar"><i id="thirst-bar" class="thirst"></i></div><b id="thirst-value">100</b></div>
+    </div>
+    <div class="inventory"><div class="inv-title">PLECAK <span>— ZASOBY</span></div><div class="resource"><span>🪵 Drewno</span><b id="wood-count">0</b></div><div class="resource"><span>🪨 Kamień</span><b id="stone-count">0</b></div><div class="resource"><span>🌿 Rośliny</span><b id="plant-count">0</b></div></div>
+  </div>
+  <div id="prompt"></div>
+  <div id="toast"></div>
+  <div id="objective"><span>CEL</span><p>Rozejrzyj się po wyspie i zbierz pierwsze zasoby.</p></div>
+  <div id="vignette"></div>
+  <div id="pause" class="overlay hidden"><div class="panel pause-panel"><div class="eyebrow">WSTRZYMANO</div><h2>PAUZA</h2><p>Naciśnij ESC, aby wrócić do gry.</p><button id="resume-btn">WRÓĆ DO GRY</button></div></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
